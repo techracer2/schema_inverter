@@ -1,0 +1,24 @@
+CREATE TABLE goodenough.inverter__master (
+    master_identifier   BIGINT NOT NULL,
+    slave_identifier    TEXT NOT NULL DEFAULT '',
+
+    site_id             BIGINT NOT NULL,
+
+    manufacturer        TEXT NOT NULL,
+    model               TEXT NOT NULL,
+    serial_number       TEXT NOT NULL,
+
+    installation_date   DATE,
+    is_active            BOOLEAN NOT NULL DEFAULT true,
+
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+    timestamp           TIMESTAMPTZ NOT NULL,
+
+    attributes          JSONB NOT NULL DEFAULT '{}'::jsonb,
+
+    CONSTRAINT inverter__master_pkey
+        PRIMARY KEY (master_identifier, slave_identifier),
+
+    CONSTRAINT inverter__master_serial_uniq
+        UNIQUE (manufacturer, serial_number)
+);
